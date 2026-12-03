@@ -7,6 +7,11 @@
    so multi-paragraph bios get space between paragraphs. Utilities such as
    mt-2 still override this. */
 @layer base {
+	h1 {
+		font-family: "Array", sans-serif;
+		color: #001f2b;
+	}
+
 	p {
 		margin-block: 1em;
 	}

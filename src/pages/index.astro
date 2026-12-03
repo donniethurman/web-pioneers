@@ -8,8 +8,8 @@ const pioneers = await getSortedPioneers();
 ---
 
 <BaseLayout title={SITE_TITLE}>
-	<div class="max-w-5xl mx-auto p-6">
-		<h1 class="text-4xl font-bold mb-8 text-center">{SITE_TITLE}</h1>
+	<div class="home-content max-w-5xl mx-auto p-6">
+		<h1 class="font-bold mb-8 text-center">{SITE_TITLE}</h1>
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{pioneers.map(({ id, data }) => (
@@ -23,3 +23,17 @@ const pioneers = await getSortedPioneers();
 		</div>
 	</div>
 </BaseLayout>
+
+<style>
+	.home-content {
+		container-type: inline-size;
+	}
+
+	/* Sized for the site title in Array to align with the grid edges. */
+	h1 {
+		font-size: 12cqw;
+		line-height: 1;
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+	}
+</style>
