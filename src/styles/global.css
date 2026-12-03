@@ -3,42 +3,38 @@
 /* Keystatic's config isn't markup; keep words like "table" from becoming CSS. */
 @source not "../../keystatic.config.ts";
 
-@keyframes gradient-drift {
-	0%, 100% {
-		background-position: 50% 35%;
-	}
-	25% {
-		background-position: 5% 60%;
-	}
-	50% {
-		background-position: 85% 60%;
-	}
-	75% {
-		background-position: 95% 5%;
-	}
+@theme {
+	--color-heading: #001f2b;
 }
 
-@keyframes code-fade {
-	0%, 100% {
+@keyframes code-cascade {
+	0% {
+		transform: translateY(-100%);
 		opacity: 0;
 	}
-	35%, 65% {
-		opacity: 0.14;
+	10%, 80% {
+		opacity: 0.3;
+	}
+	100% {
+		transform: translateY(100vh);
+		opacity: 0;
 	}
 }
 
 .background-code-line {
 	position: absolute;
-	color: #001f2b;
+	top: 0;
+	color: #9afac8;
 	font: 0.875rem monospace;
 	white-space: nowrap;
 	opacity: 0;
-	animation: code-fade 12s ease-in-out forwards;
+	animation: code-cascade 16s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.background-code-line {
-		display: none;
+		animation: none;
+		opacity: 0.3;
 	}
 }
 
@@ -48,7 +44,7 @@
 @layer base {
 	h1 {
 		font-family: "Array", sans-serif;
-		color: #001f2b;
+		color: var(--color-heading);
 	}
 
 	p {

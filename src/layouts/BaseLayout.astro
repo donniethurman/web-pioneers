@@ -19,7 +19,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>
-	<body class="isolate min-h-screen bg-[radial-gradient(ellipse_at_50%_35%,#80dcff_0%,#80cdeb_25%,#80b8ce_50%,#80a0ad_75%,#808f95_100%)] bg-fixed text-gray-900 motion-safe:bg-size-[180%_180%] motion-safe:animate-[gradient-drift_30s_ease-in-out_infinite]">
+	<body class="isolate min-h-screen bg-heading text-gray-900">
 		<div id="background-code" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true"></div>
 		
 		<main>
@@ -46,13 +46,22 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 			];
 			let nextLine;
 
-			function showLine() {
+			function showLine(initial = false) {
 				const line = document.createElement('span');
+				const duration = 12 + Math.random() * 8;
 				line.className = 'background-code-line';
-				line.textContent = snippets[Math.floor(Math.random() * snippets.length)];
-				line.style.left = `${Math.random() * 75}%`;
-				line.style.top = `${Math.random() * 95}%`;
-				line.style.animationDuration = `${8 + Math.random() * 8}s`;
+				line.textContent = Math.random() < 0.25
+					? snippets[Math.floor(Math.random() * snippets.length)]
+					: Array.from({ length: 10 + Math.floor(Math.random() * 25) }, () =>
+						Math.random() < 0.2 ? ' ' : Math.random() < 0.5 ? '0' : '1'
+					).join('');
+				line.style.left = `${Math.random() * 95}%`;
+				if (reducedMotion.matches) {
+					line.style.top = `${Math.random() * 100}%`;
+				} else {
+					line.style.animationDuration = `${duration}s`;
+					if (initial) line.style.animationDelay = `${-Math.random() * duration}s`;
+				}
 				line.addEventListener('animationend', () => line.remove(), { once: true });
 				backgroundCode.append(line);
 			}
@@ -61,14 +70,14 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 				nextLine = setTimeout(() => {
 					showLine();
 					scheduleLine();
-				}, 1200 + Math.random() * 1800);
+				}, 450 + Math.random() * 450);
 			}
 
 			function updateMotion() {
 				clearTimeout(nextLine);
 				backgroundCode.replaceChildren();
+				for (let i = 0; i < 30; i++) showLine(true);
 				if (!reducedMotion.matches) {
-					for (let i = 0; i < 3; i++) showLine();
 					scheduleLine();
 				}
 			}
