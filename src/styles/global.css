@@ -3,6 +3,45 @@
 /* Keystatic's config isn't markup; keep words like "table" from becoming CSS. */
 @source not "../../keystatic.config.ts";
 
+@keyframes gradient-drift {
+	0%, 100% {
+		background-position: 50% 35%;
+	}
+	25% {
+		background-position: 5% 60%;
+	}
+	50% {
+		background-position: 85% 60%;
+	}
+	75% {
+		background-position: 95% 5%;
+	}
+}
+
+@keyframes code-fade {
+	0%, 100% {
+		opacity: 0;
+	}
+	35%, 65% {
+		opacity: 0.14;
+	}
+}
+
+.background-code-line {
+	position: absolute;
+	color: #001f2b;
+	font: 0.875rem monospace;
+	white-space: nowrap;
+	opacity: 0;
+	animation: code-fade 12s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.background-code-line {
+		display: none;
+	}
+}
+
 /* Tailwind's reset zeroes paragraph margins; bring back the browser default
    so multi-paragraph bios get space between paragraphs. Utilities such as
    mt-2 still override this. */

@@ -19,12 +19,62 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>
-	<body class="bg-gray-50 text-gray-900">
+	<body class="isolate min-h-screen bg-[radial-gradient(ellipse_at_50%_35%,#80dcff_0%,#80cdeb_25%,#80b8ce_50%,#80a0ad_75%,#808f95_100%)] bg-fixed text-gray-900 motion-safe:bg-size-[180%_180%] motion-safe:animate-[gradient-drift_30s_ease-in-out_infinite]">
+		<div id="background-code" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true"></div>
 		
 		<main>
 			<slot />
 		</main>
 
 		<Footer />
+		<script is:inline>
+			const backgroundCode = document.getElementById('background-code');
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			const snippets = [
+				'<!DOCTYPE html>',
+				'<a href="/">Hello, web!</a>',
+				'<div class="container">',
+				'const web = new World();',
+				'display: grid;',
+				'color: #00b8ff;',
+				'@media (min-width: 48rem) {',
+				'document.querySelector("main");',
+				'fetch("/api/data").then(render);',
+				'function connect() {',
+				'<link rel="stylesheet" href="style.css">',
+				'addEventListener("click", explore);',
+			];
+			let nextLine;
+
+			function showLine() {
+				const line = document.createElement('span');
+				line.className = 'background-code-line';
+				line.textContent = snippets[Math.floor(Math.random() * snippets.length)];
+				line.style.left = `${Math.random() * 75}%`;
+				line.style.top = `${Math.random() * 95}%`;
+				line.style.animationDuration = `${8 + Math.random() * 8}s`;
+				line.addEventListener('animationend', () => line.remove(), { once: true });
+				backgroundCode.append(line);
+			}
+
+			function scheduleLine() {
+				nextLine = setTimeout(() => {
+					showLine();
+					scheduleLine();
+				}, 1200 + Math.random() * 1800);
+			}
+
+			function updateMotion() {
+				clearTimeout(nextLine);
+				backgroundCode.replaceChildren();
+				if (!reducedMotion.matches) {
+					for (let i = 0; i < 3; i++) showLine();
+					scheduleLine();
+				}
+			}
+
+			reducedMotion.addEventListener('change', updateMotion);
+			updateMotion();
+		</script>
 	</body>
 </html>
